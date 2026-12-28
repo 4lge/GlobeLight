@@ -40,7 +40,7 @@ jobs:
             GlobeLight-web-pwa.zip
             android/app/build/outputs/apk/debug/app-debug.apk
 
-  build-ios:
+  build-ios-and-macos-desktop:
     runs-on: macos-latest
     env:
       HAS_APPLE_CERT: ${{ secrets.APPLE_CERT_P12_BASE64 }}
