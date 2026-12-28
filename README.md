@@ -1,10 +1,10 @@
 # 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung # 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung & Finsternisse
 
-[![Live Demo (GitHub Pages)](https://shields.io)](https://github.io)
-[![Dokumentation](https://shields.io)](https://github.io)
-[![GitHub Release](https://shields.io)](https://github.com)
-[![Release Build Status](https://shields.io)](https://github.com)
-[![Plattformen](https://shields.io)](https://github.com) Finsternisse
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-brightgreen?logo=github)](https://4lge.github.io/GlobeLight/)
+[![Dokumentation](https://img.shields.io/badge/Doku-Online_lesen-blue?logo=readthedocs)](https://4lge.github.io/GlobeLight/doku.html)
+[![Release](https://img.shields.io/github/v/release/4lge/GlobeLight?color=gold&label=Release)](https://github.com/4lge/GlobeLight/releases)
+[![Build Status](https://github.com/4lge/GlobeLight/actions/workflows/release.yml/badge.svg)](https://github.com/4lge/GlobeLight/actions/workflows/release.yml)
+[![Plattformen](https://img.shields.io/badge/Plattformen-Web%20%7C%20Android%20%7C%20iOS%20%7C%20Linux%20%7C%20Win%20%7C%20macOS-purple)](https://github.com/4lge/GlobeLight/releases)
 
 🚀 **Live-Demo (Web # 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung & Finsternisse PWA):** [https://github.io](https://github.io) · 📖 **Online-Dokumentation:** [doku.html](https://github.io)
 
