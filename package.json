@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "electron:dev": "npm run build && electron .",
     "dist:linux": "npm run build && electron-builder --linux AppImage deb --publish never",
-    "dist:win": "npm run build && electron-builder --win portable nsis --publish never"
+    "dist:win": "npm run build && electron-builder --win portable nsis --publish never",
+    "dist:mac": "npm run build && electron-builder --mac dmg zip --publish never"
   },
   "devDependencies": {
     "electron": "^45.8.2",
@@ -54,6 +55,15 @@
         "nsis"
       ],
       "icon": "public/icon-512.png"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "public/icon-512.png",
+      "category": "public.app-category.education",
+      "identity": null
     }
   }
 }

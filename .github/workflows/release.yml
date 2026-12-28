@@ -106,10 +106,16 @@ jobs:
           cp -r build/App.xcarchive/Products/Applications/App.app build/Payload/
           cd build && zip -r ../../../GlobeLight-ios-unsigned.ipa Payload
 
-      - name: Publish iOS IPA to Release
+      - name: Build macOS Desktop App (DMG & ZIP)
+        run: npm run dist:mac
+
+      - name: Publish iOS & macOS Desktop to Release
         uses: softprops/action-gh-release@v2
         with:
-          files: GlobeLight-ios-*.ipa
+          files: |
+            GlobeLight-ios-*.ipa
+            release-desktop/*.dmg
+            release-desktop/*.zip
 
   build-desktop-linux:
     runs-on: ubuntu-latest
