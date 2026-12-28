@@ -1,24 +1,50 @@
-# Globus Sonne & Mond – Dokumentation
+# 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung & Finsternisse
 
-Diese 3D-Globus-App visualisiert in Echtzeit (oder zu jedem gewählten Datum) die Beleuchtungsverhältnisse auf der Erde durch Sonne und Mond, alle Dämmerungsstufen sowie Sonnen- und Mondfinsternisse – komplett offline und als PWA installierbar.
+Interaktive 3D-Globus-Web-App (und Multi-Plattform-App für **Android, Sailfish OS, iOS, Linux, Windows & macOS**) zur Echtzeit-Visualisierung von:
 
-## 1. Tag-Nacht-Grenze & Dämmerungsstufen
-* **Geometrische Tag-Nacht-Grenze (90,0°):** Der Sonnenmittelpunkt steht geometrisch am Horizont; diese Linie tangiert exakt die Polarkreise.
-* **Echter Sonnenauf- & -untergang (90,833° / orange-rote Linie):** Durch Lichtbrechung in der Atmosphäre (0,566°) und den Sonnenradius (0,267°) verschwindet der obere Sonnenrand erst bei 0,833° unter dem Horizont (Radius 89,167° um den Gegenpunkt).
-* **Bürgerliche Dämmerung (6° unter Horizont):** Lesen im Freien noch ohne Kunstlicht möglich.
-* **Nautische Dämmerung (12° unter Horizont):** Der Seehorizont bleibt für Sextanten-Navigation erkennbar.
-* **Astronomische Dämmerung (18° unter Horizont):** Erst dahinter beginnt die volle astronomische Nacht ohne Sonnenstreulicht. Im Dezember reicht diese Zone bis 84,6° N; im Juni wandert sie so weit nach Süden, dass in Mitteleuropa „Weiße Nächte“ entstehen.
+* **Tag-Nacht-Grenze & 5 Dämmerungsstufen:** Geometrische Grenze ($90{,}0^\circ$), Refraktionslinie / echter Sonnenauf- & -untergang ($90{,}833^\circ$), Bürgerliche ($6^\circ$), Nautische ($12^\circ$) und Astronomische Dämmerung ($18^\circ$).
+* **Mondphase, Mond-Halbkugel & Horizontalparallaxe:** Korrigierter Mond-Horizontkreis ($89{,}88^\circ$) inklusive additivem Mondlicht zur direkten Darstellung der **mondfreien astronomischen Nacht**.
+* **Sonnen- & Mondfinsternisse (`◀ SoFi ▶` / `◀ MoFi ▶`):** Kernschatten-Zentrallinie und Sichtbarkeitsgebiet auf Basis von NASA-JPL-Ephemeriden (`astronomy-engine`), optional gefiltert auf lokale Sichtbarkeit am gesetzten Kegel-Pin.
+* **Referenzlinien, Spiralen & Städtelichter:** Äquator, Wendekreise, Polarkreise, 24h-Sonnenspirale, nördliche Tag-Nacht-Spirale inklusive Sprungstelle sowie zuschaltbare NASA-VIIRS-Städtelichter.
+* **Standort-Kegel, Sonnenuhr (WOZ) & Zeitraffer:** Freie Standortwahl per Klick, Zonenzeit, Wahre Ortszeit (Sonnenuhr), Tageslänge sowie 24h-Tag- und 365T-Jahres-Zeitraffer.
+* **100 % Offline & PWA-fähig:** Alle Erd-Texturen, Geodaten und Berechnungen laufen ohne externe CDN-Abhängigkeiten.
 
-## 2. Referenzlinien, Spiralen & Städtelichter
-* **Äquator (0°, weiß) & Wendekreise (±23,44°, goldgelb):** Maximale Deklination der Sonne zu den Sonnenwenden.
-* **Polarkreise (±66,56°, eisblau):** Grenze für Mitternachtssonne und Polarnacht.
-* **Sonnenspirale (orange) & Nördliche Tag-Nacht-Spirale (türkis):** 24h-Bahn für den gewählten Kalendertag inklusive magenta-farbener Sprungstelle zwischen 00:00 und 24:00 Uhr.
-* **🏙️ Lichter:** Blendet per GLSL-Shader das NASA-VIIRS-Komposit der beleuchteten Städte auf der Nachtseite ein.
+---
 
-## 3. Mond-Halbkugel & Horizontalparallaxe
-* **Mondfreie astronomische Nacht:** Der tiefschwarze Bereich innerhalb der 18°-Zone und außerhalb der silbrigen Mond-Halbkugel zeigt optimale Bedingungen für Deep-Sky-Beobachtungen.
-* **Warum beleuchtet der Mond weniger als 50 % der Erde?** Durch die geringe Mondentfernung (~384.400 km) beträgt die Horizontalparallaxe ~0,95° (nur ca. 49,05 % der Erde sehen den Mondmittelpunkt gleichzeitig). Inklusive Mondradius (+0,26°) und atmosphärischer Refraktion (+0,57°) ergibt sich für den realen Mondauf-/-untergang ein Radius von **89,88°** (~13 km weiter innen als ein Großkreis).
+## 📦 Fertige Downloads (Releases)
 
-## 4. Finsternisse & Bedienung
-* **◀ 🌑 SoFi ▶ / ◀ 🩸 MoFi ▶:** Springt zu vergangenen oder zukünftigen Sonnen- und Mondfinsternissen (via NASA-JPL-Ephemeriden) und zeichnet die Kernschatten-Zentrallinie sowie die Sichtbarkeitszone ein. Mit **„Nur am Pin sichtbar“** werden globale Ereignisse übersprungen, die am Kegel-Pin unter dem Horizont liegen.
-* **Kegel-Pin & Zeitraffer:** Ein Klick auf den Globus versetzt den Standort-Kegel und berechnet Ortszeit (UTC±X), Tageslänge sowie Sonnen- und Mondauf-/-untergang (per Klick direkt anspringbar).
+Unter **[Releases](https://github.com)** stehen für jedes `v*`-Release fertige Pakete für alle Plattformen bereit:
+
+* **Web / PWA:** `GlobeLight-web-pwa.zip` (für jeden Webserver oder Unterordner)
+* **Android & Sailfish OS (AppSupport):** `app-debug.apk`
+* **iOS (iPhone / iPad):** `GlobeLight-ios-signed.ipa` / `GlobeLight-ios-unsigned.ipa`
+* **Linux Desktop:** `GlobeLight-x.y.z.AppImage` & `globelight_x.y.z_amd64.deb`
+* **Windows Desktop:** `GlobeLight-x.y.z.exe` (Portable) & `GlobeLight Setup x.y.z.exe` (Installer)
+* **macOS Desktop:** `GlobeLight-x.y.z.dmg` & `GlobeLight-x.y.z-mac.zip`
+
+---
+
+## 🛠️ Lokale Entwicklung & Eigenes Setup
+
+### 1. Projekt klonen & starten
+```bash
+git clone https://github.com
+cd GlobeLight
+npm install
+npm run dev -- --host
+```
+
+### 2. All-in-One Webserver-Installationsskript
+Im Ordner `scripts/create-globus.sh` liegt ein eigenständiges Bash-Skript, das auf einem nackten Linux-Server automatisch `nvm`, Node.js LTS, alle Abhängigkeiten sowie die lokalen Erd-Texturen einrichtet und den Produktions-Build (`dist/`) erzeugt:
+```bash
+chmod +x scripts/create-globus.sh
+./scripts/create-globus.sh GlobeLight
+```
+
+### 3. Desktop-Builds lokal erzeugen
+```bash
+npm run electron:dev   # Desktop-App lokal starten
+npm run dist:linux     # Linux AppImage & DEB bauen
+npm run dist:win       # Windows EXE bauen
+npm run dist:mac       # macOS DMG & ZIP bauen
+```
