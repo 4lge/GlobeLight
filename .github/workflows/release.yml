@@ -41,7 +41,7 @@ jobs:
             android/app/build/outputs/apk/debug/app-debug.apk
 
   build-ios:
-    runs-on: macos-15
+    runs-on: macos-latest
     env:
       HAS_APPLE_CERT: ${{ secrets.APPLE_CERT_P12_BASE64 }}
     steps:
