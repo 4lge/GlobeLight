@@ -1,0 +1,138 @@
+name: Build Web, Mobile & Desktop Releases
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-web-and-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Build Web & PWA
+        run: |
+          npm ci
+          npm run build
+          cd dist && zip -r ../GlobeLight-web-pwa.zip .
+
+      - name: Build Android APK
+        run: |
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Publish Web & Android to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            GlobeLight-web-pwa.zip
+            android/app/build/outputs/apk/debug/app-debug.apk
+
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      - name: Build Web & Sync iOS
+        run: |
+          npm ci
+          npm run build
+          npx cap sync ios
+
+      - name: Import Apple Signing Assets (if configured)
+        if: ${{ secrets.APPLE_CERT_P12_BASE64 != '' }}
+        env:
+          P12_B64: ${{ secrets.APPLE_CERT_P12_BASE64 }}
+          P12_PASS: ${{ secrets.APPLE_CERT_PASSWORD }}
+          PROV_B64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
+          security create-keychain -p "temp1234" $KEYCHAIN_PATH
+          security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
+          security unlock-keychain -p "temp1234" $KEYCHAIN_PATH
+          echo "$P12_B64" | base64 --decode > $RUNNER_TEMP/cert.p12
+          security import $RUNNER_TEMP/cert.p12 -k $KEYCHAIN_PATH -P "$P12_PASS" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "temp1234" $KEYCHAIN_PATH
+          security list-keychains -d user -s $KEYCHAIN_PATH
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          echo "$PROV_B64" | base64 --decode > ~/Library/MobileDevice/Provisioning\ Profiles/globelight.mobileprovision
+
+      - name: Build Signed iOS IPA
+        if: ${{ secrets.APPLE_CERT_P12_BASE64 != '' }}
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          cat << PLIST_EOF > ExportOptions.plist
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>ad-hoc</string>
+            <key>teamID</key>
+            <string>${TEAM_ID}</string>
+          </dict>
+          </plist>
+          PLIST_EOF
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -archivePath build/App.xcarchive archive DEVELOPMENT_TEAM=$TEAM_ID
+          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist ../../ExportOptions.plist -exportPath build/export
+          cp build/export/*.ipa ../../GlobeLight-ios-signed.ipa
+
+      - name: Build Unsigned iOS IPA (Fallback)
+        if: ${{ secrets.APPLE_CERT_P12_BASE64 == '' }}
+        run: |
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -archivePath build/App.xcarchive archive CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+          mkdir -p build/Payload
+          cp -r build/App.xcarchive/Products/Applications/App.app build/Payload/
+          cd build && zip -r ../../../GlobeLight-ios-unsigned.ipa Payload
+
+      - name: Publish iOS IPA to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: GlobeLight-ios-*.ipa
+
+  build-desktop-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+      - run: npm ci && npm run dist:linux
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release-desktop/*.AppImage
+            release-desktop/*.deb
+
+  build-desktop-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+      - run: npm ci && npm run dist:win
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release-desktop/*.exe

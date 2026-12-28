@@ -1,0 +1,59 @@
+{
+  "name": "globelight",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "npm run build && electron .",
+    "dist:linux": "npm run build && electron-builder --linux AppImage deb",
+    "dist:win": "npm run build && electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "astronomy-engine": "^2.1.19",
+    "globe.gl": "^2.46.2",
+    "solar-calculator": "^0.3.0",
+    "suncalc": "^2.1.4"
+  },
+  "description": "3D-Globus mit Tag-Nacht-Grenze, Dämmerungsstufen, Mondphase und Finsternissen",
+  "author": "alge",
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "net.algepop.globelight",
+    "productName": "GlobeLight",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release-desktop"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "public/icon-512.png",
+      "category": "Science"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "public/icon-512.png"
+    }
+  }
+}
