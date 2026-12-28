@@ -1,4 +1,6 @@
-# 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung & Finsternisse
+# 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung # 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung & Finsternisse Finsternisse
+
+🚀 **Live-Demo (Web # 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung & Finsternisse PWA):** [https://github.io](https://github.io) · 📖 **Online-Dokumentation:** [doku.html](https://github.io)
 
 Interaktive 3D-Globus-Web-App (und Multi-Plattform-App für **Android, Sailfish OS, iOS, Linux, Windows & macOS**) zur Echtzeit-Visualisierung von:
 
@@ -16,7 +18,7 @@ Interaktive 3D-Globus-Web-App (und Multi-Plattform-App für **Android, Sailfish 
 Unter **[Releases](https://github.com)** stehen für jedes `v*`-Release fertige Pakete für alle Plattformen bereit:
 
 * **Web / PWA:** `GlobeLight-web-pwa.zip` (für jeden Webserver oder Unterordner)
-* **Android & Sailfish OS (AppSupport):** `app-debug.apk`
+* **Android & Sailfish OS (AppSupport):** `GlobeLight-x.y.z.apk`
 * **iOS (iPhone / iPad):** `GlobeLight-ios-signed.ipa` / `GlobeLight-ios-unsigned.ipa`
 * **Linux Desktop:** `GlobeLight-x.y.z.AppImage` & `globelight_x.y.z_amd64.deb`
 * **Windows Desktop:** `GlobeLight-x.y.z.exe` (Portable) & `GlobeLight Setup x.y.z.exe` (Installer)
