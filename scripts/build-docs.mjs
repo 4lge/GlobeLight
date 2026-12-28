@@ -36,3 +36,4 @@ const page = `<!DOCTYPE html>
 fs.writeFileSync('dist/doku.html', page);
 fs.copyFileSync('public/DOKU.md', 'dist/DOKU.md');
 console.log('dist/doku.html erfolgreich aus public/DOKU.md erzeugt.');
+fs.writeFileSync('dist/.nojekyll', '');
