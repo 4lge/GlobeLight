@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobeLight – Dokumentation</title>
+  <style>
+    body { background: #0b0f17; color: #e6edf7; font-family: system-ui, sans-serif; line-height: 1.6; max-width: 780px; margin: 0 auto; padding: 24px 18px; }
+    a.back { display: inline-block; background: #1c2638; color: #9ecbff; text-decoration: none; padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); margin-bottom: 18px; }
+    h1 { color: #ffd60a; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 8px; }
+    h2 { color: #9ecbff; margin-top: 1.6em; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <a class="back" href="./">🌍 Zurück zur 3D-Globus-App</a>
+  <h1>Globus Sonne & Mond – Dokumentation</h1>
+
+<p>Diese 3D-Globus-App visualisiert in Echtzeit (oder zu jedem gewählten Datum) die Beleuchtungsverhältnisse auf der Erde durch Sonne und Mond, alle Dämmerungsstufen sowie Sonnen- und Mondfinsternisse – komplett offline und als PWA installierbar.</p>
+
+<h2>1. Tag-Nacht-Grenze & Dämmerungsstufen</h2>
+<li><strong>Geometrische Tag-Nacht-Grenze (90,0°):</strong> Der Sonnenmittelpunkt steht geometrisch am Horizont; diese Linie tangiert exakt die Polarkreise.</li>
+<li><strong>Echter Sonnenauf- & -untergang (90,833° / orange-rote Linie):</strong> Durch Lichtbrechung in der Atmosphäre (0,566°) und den Sonnenradius (0,267°) verschwindet der obere Sonnenrand erst bei 0,833° unter dem Horizont (Radius 89,167° um den Gegenpunkt).</li>
+<li><strong>Bürgerliche Dämmerung (6° unter Horizont):</strong> Lesen im Freien noch ohne Kunstlicht möglich.</li>
+<li><strong>Nautische Dämmerung (12° unter Horizont):</strong> Der Seehorizont bleibt für Sextanten-Navigation erkennbar.</li>
+<li><strong>Astronomische Dämmerung (18° unter Horizont):</strong> Erst dahinter beginnt die volle astronomische Nacht ohne Sonnenstreulicht. Im Dezember reicht diese Zone bis 84,6° N; im Juni wandert sie so weit nach Süden, dass in Mitteleuropa „Weiße Nächte“ entstehen.</li>
+
+<h2>2. Referenzlinien, Spiralen & Städtelichter</h2>
+<li><strong>Äquator (0°, weiß) & Wendekreise (±23,44°, goldgelb):</strong> Maximale Deklination der Sonne zu den Sonnenwenden.</li>
+<li><strong>Polarkreise (±66,56°, eisblau):</strong> Grenze für Mitternachtssonne und Polarnacht.</li>
+<li><strong>Sonnenspirale (orange) & Nördliche Tag-Nacht-Spirale (türkis):</strong> 24h-Bahn für den gewählten Kalendertag inklusive magenta-farbener Sprungstelle zwischen 00:00 und 24:00 Uhr.</li>
+<li><strong>🏙️ Lichter:</strong> Blendet per GLSL-Shader das NASA-VIIRS-Komposit der beleuchteten Städte auf der Nachtseite ein.</li>
+
+<h2>3. Mond-Halbkugel & Horizontalparallaxe</h2>
+<li><strong>Mondfreie astronomische Nacht:</strong> Der tiefschwarze Bereich innerhalb der 18°-Zone und außerhalb der silbrigen Mond-Halbkugel zeigt optimale Bedingungen für Deep-Sky-Beobachtungen.</li>
+<li><strong>Warum beleuchtet der Mond weniger als 50 % der Erde?</strong> Durch die geringe Mondentfernung (~384.400 km) beträgt die Horizontalparallaxe ~0,95° (nur ca. 49,05 % der Erde sehen den Mondmittelpunkt gleichzeitig). Inklusive Mondradius (+0,26°) und atmosphärischer Refraktion (+0,57°) ergibt sich für den realen Mondauf-/-untergang ein Radius von <strong>89,88°</strong> (~13 km weiter innen als ein Großkreis).</li>
+
+<h2>4. Finsternisse & Bedienung</h2>
+<li><strong>◀ 🌑 SoFi ▶ / ◀ 🩸 MoFi ▶:</strong> Springt zu vergangenen oder zukünftigen Sonnen- und Mondfinsternissen (via NASA-JPL-Ephemeriden) und zeichnet die Kernschatten-Zentrallinie sowie die Sichtbarkeitszone ein. Mit <strong>„Nur am Pin sichtbar“</strong> werden globale Ereignisse übersprungen, die am Kegel-Pin unter dem Horizont liegen.</li>
+<li><strong>Kegel-Pin & Zeitraffer:</strong> Ein Klick auf den Globus versetzt den Standort-Kegel und berechnet Ortszeit (UTC±X), Tageslänge sowie Sonnen- und Mondauf-/-untergang (per Klick direkt anspringbar).</li>
+
+</body>
+</html>
