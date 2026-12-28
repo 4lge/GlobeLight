@@ -42,6 +42,8 @@ jobs:
 
   build-ios:
     runs-on: macos-latest
+    env:
+      HAS_APPLE_CERT: ${{ secrets.APPLE_CERT_P12_BASE64 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,7 +58,7 @@ jobs:
           npx cap sync ios
 
       - name: Import Apple Signing Assets (if configured)
-        if: ${{ secrets.APPLE_CERT_P12_BASE64 != '' }}
+        if: env.HAS_APPLE_CERT != ''
         env:
           P12_B64: ${{ secrets.APPLE_CERT_P12_BASE64 }}
           P12_PASS: ${{ secrets.APPLE_CERT_PASSWORD }}
@@ -74,7 +76,7 @@ jobs:
           echo "$PROV_B64" | base64 --decode > ~/Library/MobileDevice/Provisioning\ Profiles/globelight.mobileprovision
 
       - name: Build Signed iOS IPA
-        if: ${{ secrets.APPLE_CERT_P12_BASE64 != '' }}
+        if: env.HAS_APPLE_CERT != ''
         env:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
@@ -96,7 +98,7 @@ jobs:
           cp build/export/*.ipa ../../GlobeLight-ios-signed.ipa
 
       - name: Build Unsigned iOS IPA (Fallback)
-        if: ${{ secrets.APPLE_CERT_P12_BASE64 == '' }}
+        if: env.HAS_APPLE_CERT == ''
         run: |
           cd ios/App
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -archivePath build/App.xcarchive archive CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
