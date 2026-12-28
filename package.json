@@ -27,7 +27,7 @@
     "suncalc": "^2.1.4"
   },
   "description": "3D-Globus mit Tag-Nacht-Grenze, Dämmerungsstufen, Mondphase und Finsternissen",
-  "author": "alge",
+  "author": "Albrecht Gebbhardt <alge@algepop.net>",
   "main": "electron/main.cjs",
   "build": {
     "appId": "net.algepop.globelight",
