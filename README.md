@@ -6,7 +6,7 @@
 [![Build Status](https://github.com/4lge/GlobeLight/actions/workflows/release.yml/badge.svg)](https://github.com/4lge/GlobeLight/actions/workflows/release.yml)
 [![Plattformen](https://img.shields.io/badge/Plattformen-Web%20%7C%20Android%20%7C%20iOS%20%7C%20Linux%20%7C%20Win%20%7C%20macOS-purple)](https://github.com/4lge/GlobeLight/releases)
 
-🚀 **Live-Demo (Web # 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung & Finsternisse PWA):** [https://github.io](https://github.io) · 📖 **Online-Dokumentation:** [doku.html](https://github.io)
+🚀 **Live-Demo (Web # 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung & Finsternisse PWA):** [https://4lge.github.io/GlobeLight](https://4lge.github.io/GlobeLight) · 📖 **Online-Dokumentation:** [doku.html](https://4lge.github.io/GlobeLight)
 
 Interaktive 3D-Globus-Web-App (und Multi-Plattform-App für **Android, Sailfish OS, iOS, Linux, Windows & macOS**) zur Echtzeit-Visualisierung von:
 
