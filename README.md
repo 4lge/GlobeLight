@@ -1,4 +1,4 @@
-# 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung # 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung & Finsternisse
+# 🌍 GlobeLight – 3D-Globus für Sonne, Mond, Dämmerung & Finsternisse
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-brightgreen?logo=github)](https://4lge.github.io/GlobeLight/)
 [![Dokumentation](https://img.shields.io/badge/Doku-Online_lesen-blue?logo=readthedocs)](https://4lge.github.io/GlobeLight/doku.html)
